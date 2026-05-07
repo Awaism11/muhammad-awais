@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>pdf render</title></head>
+<body style="margin:0;background:#222;">
+<canvas id="c"></canvas>
+<script type="module">
+import * as pdfjs from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.min.mjs';
+pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.worker.min.mjs';
+const resp = await fetch('uploads/AN146024_OBC_PUBLICITY.PDF');
+const buf = await resp.arrayBuffer();
+const doc = await pdfjs.getDocument({data: new Uint8Array(buf)}).promise;
+const page = await doc.getPage(1);
+const vp = page.getViewport({scale: 1.2});
+const c = document.getElementById('c');
+c.width = vp.width; c.height = vp.height;
+await page.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
+window.__ready = true;
+</script></body></html>
